@@ -21,7 +21,7 @@ export class Artist {
         type: String,
         trim: true,
     })
-    description: string;
+    description?: string;
 }
 
 export const ArtistSchema = SchemaFactory.createForClass(Artist);
