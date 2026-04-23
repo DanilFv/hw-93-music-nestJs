@@ -21,7 +21,7 @@ import { extname } from 'path';
 import { CreateAlbumDto } from '../dtos/create-album.dto';
 
 @Controller('albums')
-export class AlbumController {
+export class AlbumsController {
     constructor(
         @InjectModel(Album.name)
         private albumModel: Model<AlbumDocument>,
