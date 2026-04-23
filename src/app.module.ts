@@ -6,6 +6,7 @@ import { Artist, ArtistSchema } from './schemas/artist.schema';
 import { Album, AlbumSchema } from './schemas/album.schema';
 import { Track, TrackSchema } from './schemas/track.schema';
 import { ArtistsController } from './controllers/artists.controller';
+import { AlbumController } from './controllers/album.controller';
 
 @Module({
     imports: [
@@ -16,7 +17,7 @@ import { ArtistsController } from './controllers/artists.controller';
             { name: Track.name, schema: TrackSchema },
         ]),
     ],
-    controllers: [AppController, ArtistsController],
+    controllers: [AppController, ArtistsController, AlbumController],
     providers: [AppService],
 })
 export class AppModule {}

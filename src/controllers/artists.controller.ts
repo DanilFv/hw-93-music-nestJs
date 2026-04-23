@@ -6,11 +6,17 @@ import {
     NotFoundException,
     Param,
     Post,
+    UploadedFile,
+    UseInterceptors,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Artist, ArtistDocument } from '../schemas/artist.schema';
 import { Model } from 'mongoose';
 import { CreateArtistDto } from '../dtos/create-artist.dto';
+import { diskStorage } from 'multer';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { randomUUID } from 'node:crypto';
+import { extname } from 'path';
 
 @Controller('artists')
 export class ArtistsController {
@@ -33,11 +39,26 @@ export class ArtistsController {
         return artist;
     }
     @Post()
-    async create(@Body() artistDto: CreateArtistDto) {
+    @UseInterceptors(
+        FileInterceptor('photo', {
+            storage: diskStorage({
+                destination: './public/uploads/',
+                filename: (req, file, callback) => {
+                    const uniqueId = randomUUID();
+                    const fileExtName = extname(file.originalname);
+                    callback(null, `${uniqueId}${fileExtName}`);
+                },
+            }),
+        }),
+    )
+    async create(
+        @Body() artistDto: CreateArtistDto,
+        @UploadedFile() file: Express.Multer.File,
+    ) {
         const newArtist = new this.artistModel({
             name: artistDto.name,
             description: artistDto.description,
-            photo: artistDto.photo,
+            photo: file ? `/uploads/${file.filename}` : null,
         });
         const savedArtist = await newArtist.save();
 
