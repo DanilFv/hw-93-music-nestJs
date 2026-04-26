@@ -7,12 +7,14 @@ import {
     Param,
     Post,
     Query,
+    UseGuards,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Track, TrackDocument } from '../schemas/track.schema';
 import { Model } from 'mongoose';
 import { GetTracksFilterDto } from '../dtos/get-tracks.dto';
 import { CreateTrackDto } from '../dtos/create-track.dto';
+import { TokenAuthGuard } from '../auth/token-auth.guard';
 
 @Controller('tracks')
 export class TracksController {
@@ -31,6 +33,7 @@ export class TracksController {
         return this.trackModel.find().populate('album');
     }
     @Post()
+    @UseGuards(TokenAuthGuard)
     async create(@Body() TrackDto: CreateTrackDto) {
         const newTrack = new this.trackModel({
             title: TrackDto.title,

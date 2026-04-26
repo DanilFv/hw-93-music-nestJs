@@ -7,6 +7,7 @@ import {
     Param,
     Post,
     UploadedFile,
+    UseGuards,
     UseInterceptors,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -17,6 +18,7 @@ import { diskStorage } from 'multer';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { randomUUID } from 'node:crypto';
 import { extname } from 'path';
+import { TokenAuthGuard } from '../auth/token-auth.guard';
 
 @Controller('artists')
 export class ArtistsController {
@@ -39,6 +41,7 @@ export class ArtistsController {
         return artist;
     }
     @Post()
+    @UseGuards(TokenAuthGuard)
     @UseInterceptors(
         FileInterceptor('photo', {
             storage: diskStorage({
