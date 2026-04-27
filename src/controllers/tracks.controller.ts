@@ -15,6 +15,8 @@ import { Model } from 'mongoose';
 import { GetTracksFilterDto } from '../dtos/get-tracks.dto';
 import { CreateTrackDto } from '../dtos/create-track.dto';
 import { TokenAuthGuard } from '../auth/token-auth.guard';
+import { PermitGuard } from '../auth/permit.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('tracks')
 export class TracksController {
@@ -50,6 +52,8 @@ export class TracksController {
         };
     }
     @Delete(':id')
+    @Roles('admin')
+    @UseGuards(TokenAuthGuard, PermitGuard)
     async delete(@Param('id') id: string) {
         const deleteTrack = await this.trackModel.findByIdAndDelete(id);
 

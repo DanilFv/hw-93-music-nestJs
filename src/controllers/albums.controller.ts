@@ -21,6 +21,8 @@ import { randomUUID } from 'node:crypto';
 import { extname } from 'path';
 import { CreateAlbumDto } from '../dtos/create-album.dto';
 import { TokenAuthGuard } from '../auth/token-auth.guard';
+import { PermitGuard } from '../auth/permit.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('albums')
 export class AlbumsController {
@@ -80,6 +82,8 @@ export class AlbumsController {
         };
     }
     @Delete(':id')
+    @Roles('admin')
+    @UseGuards(TokenAuthGuard, PermitGuard)
     async delete(@Param('id') id: string) {
         const deleteAlbum = await this.albumModel.findByIdAndDelete(id);
 

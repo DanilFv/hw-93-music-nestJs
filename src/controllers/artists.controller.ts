@@ -19,6 +19,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { randomUUID } from 'node:crypto';
 import { extname } from 'path';
 import { TokenAuthGuard } from '../auth/token-auth.guard';
+import { Roles } from '../auth/roles.decorator';
+import { PermitGuard } from '../auth/permit.guard';
 
 @Controller('artists')
 export class ArtistsController {
@@ -71,6 +73,8 @@ export class ArtistsController {
         };
     }
     @Delete(':id')
+    @Roles('admin')
+    @UseGuards(TokenAuthGuard, PermitGuard)
     async delete(@Param('id') id: string) {
         const deleteArtist = await this.artistModel.findByIdAndDelete(id);
 
